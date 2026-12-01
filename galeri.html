@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Karya | Muzalia Collection</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              DEFAULT: '#FAF7F2',
+              dark: '#F1EBE1',
+              card: '#FFFFFF'
+            },
+            espresso: {
+              DEFAULT: '#231F1E',
+              soft: '#4A4341'
+            },
+            terracotta: {
+              DEFAULT: '#C26449',
+              dark: '#A34F37',
+              light: '#F6E7E2'
+            },
+            dusty: {
+              DEFAULT: '#D8A499',
+              light: '#F9EFEA'
+            },
+            sage: {
+              DEFAULT: '#7E8F7B',
+              dark: '#61715E',
+              light: '#ECF1EB'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #231F1E;
+      scroll-behavior: smooth;
+    }
+
+    .page-view {
+      animation: editorialFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes editorialFade {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .editorial-card {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px -16px rgba(35, 31, 30, 0.12);
+    }
+
+    .nav-tab {
+      position: relative;
+    }
+    .nav-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 1.5px;
+      background-color: #C26449;
+      transition: width 0.3s ease;
+    }
+    .nav-tab.active::after,
+    .nav-tab:hover::after {
+      width: 100%;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5C9BC;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C26449;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div class="bg-espresso text-cream text-xs py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="inline-flex items-center gap-1.5 bg-terracotta text-white px-2.5 py-0.5 rounded-full font-semibold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+          Slot Jahit Minggu Ini: Tersisa 4 Kuota
+        </span>
+        <span class="text-cream/90">• Diskon <strong>10%</strong> Paket Seragam Keluarga min. 4 pcs</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] font-medium">
+        <a href="order.html" class="text-dusty hover:text-white transition flex items-center gap-1">
+          <i class="fa-solid fa-magnifying-glass-location"></i> Lacak Nota Jahitan
+        </a>
+        <span class="text-white/25">|</span>
+        <a href="ukuran.html" class="text-cream/80 hover:text-white transition">
+          Panduan Ukur Mandiri
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY EDITORIAL NAVBAR (7 PAGES) -->
+  <header class="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-[#E7DFD5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Monogram -->
+        <a href="index.html" class="flex items-center gap-3 text-left group">
+          <div class="w-10 h-10 rounded-full border border-terracotta/40 bg-white flex items-center justify-center font-serif text-lg font-bold text-terracotta shadow-sm group-hover:bg-terracotta group-hover:text-white transition">
+            MC
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-bold tracking-tight text-espresso block leading-none">
+              Muzalia <span class="italic font-normal text-terracotta">Collection</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.24em] text-espresso-soft font-semibold">Custom Atelier</span>
+          </div>
+        </a>
+
+        <!-- Desktop 7-Page Navigation -->
+        <nav class="hidden xl:flex items-center gap-6">
+          <a href="index.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Beranda</a>
+          <a href="katalog.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Katalog & Harga</a>
+          <a href="kain.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Panduan Kain</a>
+          <a href="galeri.html" class="nav-tab active text-[13px] font-semibold text-terracotta py-1 transition">Galeri Karya</a>
+          <a href="ukuran.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Panduan Ukuran</a>
+          <a href="testimoni.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Testimoni</a>
+          <a href="order.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Order & Lacak</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="order.html" class="hidden sm:inline-flex items-center gap-2 bg-espresso hover:bg-terracotta text-cream text-xs font-semibold px-5 py-2.5 rounded-full shadow-md transition duration-300">
+            <i class="fa-brands fa-whatsapp text-sm text-[#4ADE80]"></i>
+            <span>Konsultasi WA</span>
+          </a>
+          <button id="mobileDrawerBtn" aria-label="Buka Menu" class="xl:hidden p-2.5 rounded-xl bg-white border border-[#E7DFD5] text-espresso hover:text-terracotta transition">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden xl:hidden bg-white border-b border-[#E7DFD5] px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">1. Beranda</a>
+      <a href="katalog.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">2. Katalog & Harga</a>
+      <a href="kain.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">3. Panduan Kain</a>
+      <a href="galeri.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-terracotta-light text-terracotta">4. Galeri Karya</a>
+      <a href="ukuran.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">5. Panduan Ukuran</a>
+      <a href="testimoni.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">6. Testimoni Pelanggan</a>
+      <a href="order.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">7. Order & Lacak Status</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HALAMAN 4: GALERI KARYA (PORTFOLIO SHOWCASE & DETAIL MODAL)
+  ========================================================================== -->
+  <section id="page-galeri" class="page-view">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-terracotta text-xs font-bold uppercase tracking-[0.22em]">Lookbook Pelanggan</span>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">Galeri Karya Muzalia Collection</h1>
+        <p class="text-sm sm:text-base text-espresso-soft mt-3">
+          Klik pada setiap karya untuk melihat rincian jenis bahan, catatan teknik jahitan, kisaran ongkos, dan memesan model serupa.
+        </p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+        <button onclick="filterGallery('all', this)" class="gal-filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-terracotta text-white shadow-md transition">Semua Karya (6)</button>
+        <button onclick="filterGallery('kebaya', this)" class="gal-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Kebaya & Pesta</button>
+        <button onclick="filterGallery('gamis', this)" class="gal-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Gamis & Dress</button>
+        <button onclick="filterGallery('seragam', this)" class="gal-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Seragam & Batik</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="galleryShowcaseGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO DETAIL MODAL -->
+  <div id="galModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#E7DFD5] animate-[editorialFade_0.3s_ease]">
+      <div class="grid sm:grid-cols-2">
+        <img id="galModalImg" src="" alt="Detail Karya" class="w-full h-64 sm:h-full object-cover">
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span id="galModalTag" class="text-[11px] font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-3 py-1 rounded-full"></span>
+              <button onclick="closeGalModal()" class="w-8 h-8 rounded-full bg-cream hover:bg-terracotta hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <h3 id="galModalTitle" class="font-serif text-2xl font-bold mt-2 mb-2.5"></h3>
+            <p id="galModalNotes" class="text-xs text-espresso-soft leading-relaxed mb-4"></p>
+
+            <div class="space-y-2 text-xs bg-cream p-4 rounded-2xl border border-[#E7DFD5]">
+              <p><strong>🧵 Jenis Bahan:</strong> <span id="galModalFabric"></span></p>
+              <p><strong>⏱️ Lama Pengerjaan:</strong> <span id="galModalDays"></span></p>
+              <p><strong>💰 Kisaran Ongkos:</strong> <span id="galModalPrice" class="text-terracotta font-bold"></span></p>
+            </div>
+          </div>
+
+          <button id="galModalOrderBtn" class="mt-6 w-full py-3.5 px-5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs transition flex items-center justify-center gap-2">
+            <span>Pesan Model Serupa</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COHESIVE EDITORIAL FOOTER -->
+  <footer class="bg-espresso text-cream pt-16 pb-10 mt-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Story -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full border border-dusty/50 flex items-center justify-center font-serif text-lg font-bold text-dusty">MC</div>
+            <div>
+              <span class="font-serif text-2xl font-bold block leading-none">Muzalia <span class="italic font-normal text-dusty">Collection</span></span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-cream/60">Custom Tailoring & Boutique</span>
+            </div>
+          </div>
+          <p class="text-sm text-cream/70 leading-relaxed max-w-md">
+            Rumah jahit custom yang merayakan keunikan setiap bentuk tubuh. Mengutamakan ketelitian pola manual, kerapian kampuh dalam, dan pengalaman konsultasi yang personal.
+          </p>
+          <div class="pt-1">
+            <a href="order.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> Chat WhatsApp Langsung
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-dusty">Navigasi Halaman</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-cream/75">
+            <li><a href="index.html" class="hover:text-dusty transition">Beranda Tailor</a></li>
+            <li><a href="katalog.html" class="hover:text-dusty transition">Katalog & Kalkulator Biaya</a></li>
+            <li><a href="kain.html" class="hover:text-dusty transition">Panduan Memilih Kain</a></li>
+            <li><a href="galeri.html" class="hover:text-dusty transition">Galeri Karya Pelanggan</a></li>
+            <li><a href="ukuran.html" class="hover:text-dusty transition">Panduan Ukuran & Meter Kain</a></li>
+            <li><a href="testimoni.html" class="hover:text-dusty transition">Testimoni Pelanggan</a></li>
+            <li><a href="order.html" class="hover:text-dusty transition">Order & Lacak Nota</a></li>
+          </ul>
+        </div>
+
+        <!-- Atelier Info -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-dusty">Informasi Tailor</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-cream/75">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-terracotta mt-1"></i>
+              <span>Jl. Saptarengga, no.1, Tukluk RT 001/ RW 002, Bumiharjo, Nguntoronadi, Wonogiri (Melayani ukur langsung & pengiriman ekspedisi seluruh Indonesia)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-regular fa-clock text-terracotta mt-1"></i>
+              <span>Senin – Sabtu: 08.00 – 17.00 WIB<br>Minggu: Khusus Janji Temu Fitting</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-brands fa-instagram text-terracotta mt-1"></i>
+              <span>@muzalia_collection • WA: 0821-1211-1579</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-cream/50 gap-2">
+        <p>&copy; 2026 Muzalia Collection. Custom Home Tailoring & Editorial Boutique.</p>
+        <p>Dirancang dengan penuh ketelitian untuk UMKM Indonesia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       JAVASCRIPT KHUSUS HALAMAN GALERI KARYA
+  ========================================================================== -->
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('mobileDrawerBtn').addEventListener('click', () => {
+      document.getElementById('mobileDrawer').classList.toggle('hidden');
+    });
+
+    // Gallery Showcase Data
+    const galleryWorks = [
+      {
+        id: 1,
+        cat: 'kebaya',
+        catLabel: 'Kebaya & Pesta',
+        title: 'Kebaya Kutubaru Payet Mutiara',
+        fabric: 'Brokat Prancis + Furing Maxmara',
+        days: '10 Hari Kerja',
+        price: 'Rp 285.000',
+        img: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=750&q=80',
+        notes: 'Potongan pinggang kupnat presisi mengikuti lekuk tubuh tanpa terasa sesak, dilengkapi kancing kait tersembunyi dan payet jahit tangan di kerah.'
+      },
+      {
+        id: 2,
+        cat: 'gamis',
+        catLabel: 'Gamis & Dress',
+        title: 'Armani Silk Bridesmaid Drapery',
+        fabric: 'Armani Silk Champagne',
+        days: '7 Hari Kerja',
+        price: 'Rp 195.000',
+        img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=750&q=80',
+        notes: 'Aksen lipit lembut di bagian dada dengan manset lengan wudhu-friendly. Jahitan kelim bawah sangat halus sehingga kain jatuh sempurna.'
+      },
+      {
+        id: 3,
+        cat: 'seragam',
+        catLabel: 'Seragam & Batik',
+        title: 'Kemeja Batik Sanggit Lapis Furing',
+        fabric: 'Katun Batik Primisima + Furing Hero',
+        days: '5 Hari Kerja',
+        price: 'Rp 160.000',
+        img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=750&q=80',
+        notes: 'Motif batik disambung presisi menyatu di bagian plaket kancing depan dan saku dalam. Dilapisi furing katun adem.'
+      },
+      {
+        id: 4,
+        cat: 'gamis',
+        catLabel: 'Gamis & Dress',
+        title: 'Midi Dress Linen Rami Minimalis',
+        fabric: 'Linen Rami Premium',
+        days: '5 Hari Kerja',
+        price: 'Rp 150.000',
+        img: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=750&q=80',
+        notes: 'Siluet santai nan rapi untuk busana harian, dilengkapi saku tersembunyi di sisi kanan-kiri dan resleting Jepang di belakang.'
+      },
+      {
+        id: 5,
+        cat: 'seragam',
+        catLabel: 'Seragam & Batik',
+        title: 'Paket Sarimbit Keluarga (5 Pcs)',
+        fabric: 'Katun Toyobo Fodu + Tenun',
+        days: '12 Hari Kerja',
+        price: 'Rp 720.000 (Paket Hemat)',
+        img: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=750&q=80',
+        notes: 'Pesanan seragam keluarga untuk acara lamaran terdiri dari gamis ibu, kemeja ayah, dan 3 busana anak dengan aksen list senada.'
+      },
+      {
+        id: 6,
+        cat: 'kebaya',
+        catLabel: 'Kebaya & Pesta',
+        title: 'Tunik Brokat Panjang & Rok Lilit',
+        fabric: 'Tile Akar Mutiara + Satin Velvet',
+        days: '9 Hari Kerja',
+        price: 'Rp 250.000',
+        img: 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=750&q=80',
+        notes: 'Model tunik santun selutut dipadukan rok lilit instan yang mudah dipakai, kampuh dalam dibungkus rapi agar tidak gatal di kulit.'
+      }
+    ];
+
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('galleryShowcaseGrid');
+      const items = filter === 'all' ? galleryWorks : galleryWorks.filter(g => g.cat === filter);
+
+      grid.innerHTML = items.map(g => `
+        <article onclick="openGalModal(${g.id})" class="editorial-card group bg-white rounded-3xl overflow-hidden border border-[#E7DFD5] cursor-pointer">
+          <div class="relative h-72 overflow-hidden">
+            <img src="${g.img}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/700x550/F6E7E2/C26449?text=${encodeURIComponent(g.title)}'">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent"></div>
+            <span class="absolute top-3.5 left-3.5 bg-white/95 text-espresso text-[11px] font-bold px-3 py-1 rounded-full">${g.catLabel}</span>
+            <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
+              <span class="text-xs font-medium"><i class="fa-regular fa-eye mr-1"></i> Klik Detail</span>
+              <span class="text-xs font-bold bg-terracotta px-2.5 py-1 rounded-lg">${g.price}</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-2xl font-bold text-espresso group-hover:text-terracotta transition">${g.title}</h3>
+            <p class="text-xs text-espresso-soft mt-1.5 line-clamp-2">${g.notes}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderGallery('all');
+
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.gal-filter-btn').forEach(b => {
+        b.classList.remove('bg-terracotta', 'text-white', 'shadow-md');
+        b.classList.add('bg-white', 'text-espresso', 'border', 'border-[#E7DFD5]');
+      });
+      btn.classList.add('bg-terracotta', 'text-white', 'shadow-md');
+      btn.classList.remove('bg-white', 'text-espresso', 'border', 'border-[#E7DFD5]');
+      renderGallery(cat);
+    }
+
+    function openGalModal(id) {
+      const item = galleryWorks.find(g => g.id === id);
+      if (!item) return;
+
+      document.getElementById('galModalImg').src = item.img;
+      document.getElementById('galModalTag').textContent = item.catLabel;
+      document.getElementById('galModalTitle').textContent = item.title;
+      document.getElementById('galModalNotes').textContent = item.notes;
+      document.getElementById('galModalFabric').textContent = item.fabric;
+      document.getElementById('galModalDays').textContent = item.days;
+      document.getElementById('galModalPrice').textContent = item.price;
+
+      document.getElementById('galModalOrderBtn').onclick = () => {
+        localStorage.setItem('muzaliaPrefillNote', `Saya ingin memesan model serupa portofolio: "${item.title}" (${item.fabric}).\nUkuran tubuh saya: `);
+        window.location.href = 'order.html';
+      };
+
+      const modal = document.getElementById('galModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGalModal() {
+      const modal = document.getElementById('galModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+body {
+    background-color: #FAF7F2;
+    color: #231F1E;
+    scroll-behavior: smooth;
+  }
+  
+  /* Editorial Page Transition */
+  .page-view {
+    animation: editorialFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  @keyframes editorialFade {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Luxury Arch & Card Hover */
+  .editorial-card {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  }
+  .editorial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 44px -16px rgba(35, 31, 30, 0.12);
+  }
+  
+  .nav-tab {
+    position: relative;
+  }
+  .nav-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1.5px;
+    background-color: #C26449;
+    transition: width 0.3s ease;
+  }
+  .nav-tab.active::after,
+  .nav-tab:hover::after {
+    width: 100%;
+  }
+  
+  /* Subtle Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAF7F2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D5C9BC;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C26449;
+  }

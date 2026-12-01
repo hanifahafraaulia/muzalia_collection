@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog & Harga | Muzalia Collection</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#FAF7F2', dark: '#F1EBE1', card: '#FFFFFF' },
+            espresso: { DEFAULT: '#231F1E', soft: '#4A4341' },
+            terracotta: { DEFAULT: '#C26449', dark: '#A34F37', light: '#F6E7E2' },
+            dusty: { DEFAULT: '#D8A499', light: '#F9EFEA' },
+            sage: { DEFAULT: '#7E8F7B', dark: '#61715E', light: '#ECF1EB' }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #231F1E;
+      scroll-behavior: smooth;
+    }
+
+    .page-view {
+      animation: editorialFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes editorialFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .editorial-card {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px -16px rgba(35, 31, 30, 0.12);
+    }
+
+    .nav-tab {
+      position: relative;
+    }
+    .nav-tab::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 1.5px;
+      background-color: #C26449;
+      transition: width 0.3s ease;
+    }
+    .nav-tab.active::after,
+    .nav-tab:hover::after {
+      width: 100%;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D5C9BC; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C26449; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div class="bg-espresso text-cream text-xs py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="inline-flex items-center gap-1.5 bg-terracotta text-white px-2.5 py-0.5 rounded-full font-semibold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+          Slot Jahit Minggu Ini: Tersisa 4 Kuota
+        </span>
+        <span class="text-cream/90">• Diskon <strong>10%</strong> Paket Seragam Keluarga min. 4 pcs</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] font-medium">
+        <a href="order.html" class="text-dusty hover:text-white transition flex items-center gap-1">
+          <i class="fa-solid fa-magnifying-glass-location"></i> Lacak Nota Jahitan
+        </a>
+        <span class="text-white/25">|</span>
+        <a href="ukuran.html" class="text-cream/80 hover:text-white transition">Panduan Ukur Mandiri</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY EDITORIAL NAVBAR + TOMBOL KERANJANG -->
+  <header class="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-[#E7DFD5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Monogram -->
+        <a href="index.html" class="flex items-center gap-3 text-left group">
+          <div class="w-10 h-10 rounded-full border border-terracotta/40 bg-white flex items-center justify-center font-serif text-lg font-bold text-terracotta shadow-sm group-hover:bg-terracotta group-hover:text-white transition">
+            MC
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-bold tracking-tight text-espresso block leading-none">
+              Muzalia <span class="italic font-normal text-terracotta">Collection</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.24em] text-espresso-soft font-semibold">Custom Atelier</span>
+          </div>
+        </a>
+
+        <!-- Desktop 7-Page Navigation -->
+        <nav class="hidden xl:flex items-center gap-6">
+          <a href="index.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Beranda</a>
+          <a href="katalog.html" class="nav-tab active text-[13px] font-semibold text-terracotta py-1 transition">Katalog & Harga</a>
+          <a href="kain.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Panduan Kain</a>
+          <a href="galeri.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Galeri Karya</a>
+          <a href="ukuran.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Panduan Ukuran</a>
+          <a href="testimoni.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Testimoni</a>
+          <a href="order.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Order & Lacak</a>
+        </nav>
+
+        <!-- Cart Button + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleCartDrawer(true)" class="relative inline-flex items-center gap-2 bg-espresso hover:bg-terracotta text-cream text-xs font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-md transition duration-300">
+            <i class="fa-solid fa-bag-shopping text-sm text-dusty"></i>
+            <span class="hidden sm:inline">Keranjang Jahit</span>
+            <span id="cartBadgeCount" class="bg-terracotta text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+
+          <button id="mobileDrawerBtn" aria-label="Buka Menu" class="xl:hidden p-2.5 rounded-xl bg-white border border-[#E7DFD5] text-espresso hover:text-terracotta transition">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden xl:hidden bg-white border-b border-[#E7DFD5] px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">1. Beranda</a>
+      <a href="katalog.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-terracotta-light text-terracotta">2. Katalog & Harga</a>
+      <a href="kain.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">3. Panduan Kain</a>
+      <a href="galeri.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">4. Galeri Karya</a>
+      <a href="ukuran.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">5. Panduan Ukuran</a>
+      <a href="testimoni.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">6. Testimoni Pelanggan</a>
+      <a href="order.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">7. Order & Lacak Status</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HALAMAN 2: KATALOG & HARGA + KERANJANG CHECKOUT WHATSAPP
+  ========================================================================== -->
+  <section id="page-katalog" class="page-view">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-terracotta text-xs font-bold uppercase tracking-[0.22em]">Daftar Layanan & Tarif</span>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">Katalog Jasa & Simulasi Biaya</h1>
+        <p class="text-sm sm:text-base text-espresso-soft mt-3">
+          Klik <strong>“+ Keranjang”</strong> untuk langsung memasukkan jasa jahit ke daftar pesanan, atau gunakan <strong>Kalkulator</strong> di bawah untuk kustomisasi furing, payet, dan kain.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="catalogFilterBar">
+        <button onclick="filterCatalog('all', this)" class="cat-filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream shadow-md transition">Semua</button>
+        <button onclick="filterCatalog('kebaya', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Kebaya & Pesta</button>
+        <button onclick="filterCatalog('gamis', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Gamis & Dress</button>
+        <button onclick="filterCatalog('batik', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Kemeja & Batik</button>
+        <button onclick="filterCatalog('seragam', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Seragam Keluarga</button>
+        <button onclick="filterCatalog('permak', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Permak</button>
+      </div>
+
+      <!-- Catalog Cards Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16" id="catalogGrid"></div>
+
+      <!-- Interactive Real-Time Price & Time Estimator -->
+      <div id="estimatorBox" class="bg-white rounded-[2rem] p-6 sm:p-10 border-2 border-[#E7DFD5] shadow-xl">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-3 py-1 rounded-full">
+                <i class="fa-solid fa-calculator"></i> Kalkulator Kustomisasi Pesanan
+              </span>
+              <h2 class="font-serif text-3xl font-bold mt-2">Simulasi Biaya & Tambah ke Keranjang</h2>
+              <p class="text-xs sm:text-sm text-espresso-soft mt-1">Otomatis menghitung potongan diskon 10% untuk total pesanan minimal 4 pcs.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-soft mb-1.5">Jenis Busana</label>
+                <select id="estGarment" onchange="runEstimator()" class="w-full p-3.5 rounded-xl bg-cream border border-[#DCD2C6] text-sm font-medium focus:outline-none focus:border-terracotta">
+                  <option value="220000" data-label="Kebaya Wisuda & Akad">Kebaya Wisuda & Akad (Rp 220.000)</option>
+                  <option value="160000" data-label="Gamis & Dress Pesta" selected>Gamis & Dress Pesta (Rp 160.000)</option>
+                  <option value="125000" data-label="Kemeja Batik & Koko">Kemeja Batik & Koko (Rp 125.000)</option>
+                  <option value="95000" data-label="Blouse, Tunik & Rok">Blouse, Tunik & Rok (Rp 95.000)</option>
+                  <option value="150000" data-label="Seragam Keluarga / Bridesmaid">Seragam Keluarga / Bridesmaid (Rp 150.000)</option>
+                  <option value="35000" data-label="Permak & Modifikasi Baju">Permak & Modifikasi Baju (Rp 35.000)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-soft mb-1.5">Jumlah Pesanan (Pcs)</label>
+                <input type="number" id="estQty" value="1" min="1" max="50" oninput="runEstimator()" class="w-full p-3.5 rounded-xl bg-cream border border-[#DCD2C6] text-sm font-bold focus:outline-none focus:border-terracotta">
+                <span class="text-[11px] text-sage-dark font-medium">*Otomatis diskon 10% jika jumlah ≥ 4 pcs</span>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-soft mb-1.5">Detail Furing & Payet</label>
+                <select id="estDetail" onchange="runEstimator()" class="w-full p-3.5 rounded-xl bg-cream border border-[#DCD2C6] text-sm font-medium focus:outline-none focus:border-terracotta">
+                  <option value="0" data-days="5" data-text="Standar / Polos">Model Standar / Polos (+Rp 0)</option>
+                  <option value="45000" data-days="7" data-text="Furing Penuh">Tambah Lapisan Furing Penuh (+Rp 45.000)</option>
+                  <option value="125000" data-days="11" data-text="Furing + Payet Tangan">Furing + Payet Tangan / Renda (+Rp 125.000)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-soft mb-1.5">Sumber Bahan / Kain</label>
+                <select id="estFabric" onchange="runEstimator()" class="w-full p-3.5 rounded-xl bg-cream border border-[#DCD2C6] text-sm font-medium focus:outline-none focus:border-terracotta">
+                  <option value="0" data-text="Kain Sendiri">Kain Bawa Sendiri (+Rp 0)</option>
+                  <option value="115000" data-text="Kain Muzalia Reguler">Kain dari Muzalia - Reguler (+Rp 115.000/pcs)</option>
+                  <option value="190000" data-text="Kain Muzalia Premium">Kain dari Muzalia - Premium (+Rp 190.000/pcs)</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between p-4 rounded-2xl bg-cream border border-[#DCD2C6] cursor-pointer hover:border-terracotta transition">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="estExpress" onchange="runEstimator()" class="w-5 h-5 accent-terracotta rounded">
+                <div>
+                  <span class="font-bold text-sm text-espresso block">Layanan Prioritas / Express (3–4 Hari Jadi)</span>
+                  <span class="text-xs text-espresso-soft">Pengerjaan dipercepat untuk kebutuhan acara mendesak (+Rp 50.000/pcs)</span>
+                </div>
+              </div>
+              <span class="text-xs font-bold bg-dusty-light text-terracotta px-2.5 py-1 rounded-lg">Kilat</span>
+            </label>
+          </div>
+
+          <!-- Live Breakdown Receipt -->
+          <div class="lg:col-span-5 bg-espresso text-cream rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-4">
+                <span class="font-serif text-2xl font-bold">Ringkasan Estimasi</span>
+                <span id="estTimeBadge" class="text-xs bg-sage text-white px-3 py-1 rounded-full font-semibold">⏱️ 5–8 Hari Kerja</span>
+              </div>
+
+              <div id="estBreakdown" class="space-y-2.5 text-sm mb-6"></div>
+            </div>
+
+            <div class="border-t border-white/15 pt-4">
+              <div class="flex justify-between items-baseline mb-1">
+                <span class="text-xs uppercase tracking-wider text-cream/70">Total Perkiraan</span>
+                <span id="estTotalText" class="font-serif text-3xl sm:text-4xl font-bold text-dusty">Rp 160.000</span>
+              </div>
+              <p class="text-[11px] text-cream/60 mb-5">*Harga final dikonfirmasi penjahit setelah melihat foto referensi model.</p>
+
+              <button onclick="addCustomEstimateToCart()" class="w-full py-3.5 px-5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Masukkan Racikan ke Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE-OVER KERANJANG & CHECKOUT WHATSAPP DRAWER
+  ========================================================================== -->
+  <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-espresso/60 backdrop-blur-xs transition-opacity"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl border-l border-[#E7DFD5] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cart Header -->
+    <div class="px-6 py-5 bg-white border-b border-[#E7DFD5] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-terracotta-light text-terracotta flex items-center justify-center">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-espresso leading-none">Keranjang Jahit</h3>
+          <span class="text-[11px] text-espresso-soft">Siap Checkout ke WhatsApp</span>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full bg-cream hover:bg-terracotta hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <!-- Cart Checkout Form & Summary -->
+    <div class="p-6 bg-white border-t border-[#E7DFD5] space-y-4">
+      <div id="cartSummaryBox" class="space-y-1.5 text-xs"></div>
+
+      <div class="space-y-2.5 pt-2 border-t border-[#E7DFD5]">
+        <input type="text" id="cartCustName" placeholder="Nama Pemesan *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#DCD2C6] text-xs focus:outline-none focus:border-terracotta">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="cartMeasureMethod" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-[#DCD2C6] text-xs focus:outline-none focus:border-terracotta">
+            <option value="Datang ke Tailor">Ukur di Tailor</option>
+            <option value="Kirim Ukuran Mandiri">Ukur Mandiri (WA)</option>
+            <option value="Kirim Baju Contoh">Kirim Baju Contoh</option>
+          </select>
+          <input type="date" id="cartDueDate" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-[#DCD2C6] text-xs focus:outline-none focus:border-terracotta">
+        </div>
+        <input type="text" id="cartExtraNote" placeholder="Catatan ukuran / warna kain (Opsional)..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#DCD2C6] text-xs focus:outline-none focus:border-terracotta">
+      </div>
+
+      <button onclick="checkoutCartToWhatsApp()" class="w-full py-3.5 px-5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span>Checkout Sekarang via WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification saat item masuk keranjang -->
+  <div id="cartToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-espresso text-cream px-5 py-3 rounded-full shadow-2xl border border-white/15 text-xs font-semibold flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-[#4ADE80]"></i>
+    <span id="cartToastMsg">Item ditambahkan ke keranjang!</span>
+  </div>
+
+  <!-- COHESIVE EDITORIAL FOOTER -->
+  <footer class="bg-espresso text-cream pt-16 pb-10 mt-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full border border-dusty/50 flex items-center justify-center font-serif text-lg font-bold text-dusty">MC</div>
+            <div>
+              <span class="font-serif text-2xl font-bold block leading-none">Muzalia <span class="italic font-normal text-dusty">Collection</span></span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-cream/60">Custom Tailoring & Boutique</span>
+            </div>
+          </div>
+          <p class="text-sm text-cream/70 leading-relaxed max-w-md">
+            Rumah jahit custom yang merayakan keunikan setiap bentuk tubuh. Mengutamakan ketelitian pola manual, kerapian kampuh dalam, dan pengalaman konsultasi yang personal.
+          </p>
+          <div class="pt-1">
+            <a href="order.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> Chat WhatsApp Langsung
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-dusty">Navigasi Halaman</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-cream/75">
+            <li><a href="index.html" class="hover:text-dusty transition">Beranda Tailor</a></li>
+            <li><a href="katalog.html" class="hover:text-dusty transition">Katalog & Kalkulator Biaya</a></li>
+            <li><a href="kain.html" class="hover:text-dusty transition">Panduan Memilih Kain</a></li>
+            <li><a href="galeri.html" class="hover:text-dusty transition">Galeri Karya Pelanggan</a></li>
+            <li><a href="ukuran.html" class="hover:text-dusty transition">Panduan Ukuran & Meter Kain</a></li>
+            <li><a href="testimoni.html" class="hover:text-dusty transition">Testimoni Pelanggan</a></li>
+            <li><a href="order.html" class="hover:text-dusty transition">Order & Lacak Nota</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-dusty">Informasi Tailor</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-cream/75">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-terracotta mt-1"></i>
+              <span>Jl. Saptarengga, no.1, Tukluk RT 001/ RW 002, Bumiharjo, Nguntoronadi, Wonogiri (Melayani ukur langsung & pengiriman ekspedisi seluruh Indonesia)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-regular fa-clock text-terracotta mt-1"></i>
+              <span>Senin – Sabtu: 08.00 – 17.00 WIB<br>Minggu: Khusus Janji Temu Fitting</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-brands fa-instagram text-terracotta mt-1"></i>
+              <span>@muzalia_collection • WA: 0821-1211-1579</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-cream/50 gap-2">
+        <p>&copy; 2026 Muzalia Collection. Custom Home Tailoring & Editorial Boutique.</p>
+        <p>Dirancang dengan penuh ketelitian untuk UMKM Indonesia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       JAVASCRIPT LENGKAP (NAVBAR, KATALOG, KERANJANG, KALKULATOR & CHECKOUT WA)
+  ========================================================================== -->
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('mobileDrawerBtn').addEventListener('click', () => {
+      document.getElementById('mobileDrawer').classList.toggle('hidden');
+    });
+
+    // Data Layanan Katalog
+    const catalogServices = [
+      {
+        id: 'kebaya',
+        category: 'kebaya',
+        categoryLabel: 'Kebaya & Pesta',
+        title: 'Kebaya Wisuda & Akad',
+        price: 220000,
+        priceText: 'Mulai Rp 220.000',
+        days: '10–14 Hari Kerja',
+        badge: 'Best Seller',
+        img: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=750&q=80',
+        caption: 'Kebaya kutubaru, kebaya modern brokat, bustier terpisah maupun menyatu, hingga aplikasi payet mutiara jahit tangan.'
+      },
+      {
+        id: 'gamis',
+        category: 'gamis',
+        categoryLabel: 'Gamis & Dress',
+        title: 'Gamis & Dress Pesta',
+        price: 160000,
+        priceText: 'Mulai Rp 160.000',
+        days: '7–10 Hari Kerja',
+        badge: 'Favorit Bridesmaid',
+        img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=750&q=80',
+        caption: 'Dress satin bridesmaid, gamis harian wudhu-friendly, hingga gaun pesta model drapery lengkap dengan furing lembut.'
+      },
+      {
+        id: 'batik',
+        category: 'batik',
+        categoryLabel: 'Kemeja & Batik',
+        title: 'Kemeja Batik & Koko',
+        price: 125000,
+        priceText: 'Mulai Rp 125.000',
+        days: '5–7 Hari Kerja',
+        badge: 'Motif Sanggit',
+        img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=750&q=80',
+        caption: 'Kemeja batik pria dengan teknik sambung motif simetris di kancing depan, kerah kokoh, serta opsi lapis furing katun hero.'
+      },
+      {
+        id: 'blouse',
+        category: 'gamis',
+        categoryLabel: 'Gamis & Dress',
+        title: 'Blouse, Tunik & Rok',
+        price: 95000,
+        priceText: 'Mulai Rp 95.000',
+        days: '4–6 Hari Kerja',
+        badge: 'Daily Chic',
+        img: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=750&q=80',
+        caption: 'Atasan kantor, tunik kasual, rok lilit satin, rok span belah belakang, hingga celana kulot high-waist yang rapi.'
+      },
+      {
+        id: 'seragam',
+        category: 'seragam',
+        categoryLabel: 'Seragam Keluarga',
+        title: 'Seragam Keluarga & Bridesmaid',
+        price: 150000,
+        priceText: 'Mulai Rp 150.000 / pcs',
+        days: '10–14 Hari Kerja',
+        badge: 'Diskon 10% (≥4 Pcs)',
+        img: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=750&q=80',
+        caption: 'Paket sarimbit keluarga untuk momen pernikahan, lamaran, atau Lebaran. Bisa kombinasi model ayah, ibu, dan anak.'
+      },
+      {
+        id: 'permak',
+        category: 'permak',
+        categoryLabel: 'Permak',
+        title: 'Permak & Modifikasi Baju',
+        price: 35000,
+        priceText: 'Mulai Rp 35.000',
+        days: '2–4 Hari Kerja',
+        badge: 'Layanan Cepat',
+        img: 'https://images.unsplash.com/photo-1520006403909-838d6b92c22e?auto=format&fit=crop&w=750&q=80',
+        caption: 'Mengecilkan pinggang kebaya/gamis, memotong panjang celana dengan jahitan asli, ganti resleting Jepang, hingga remodel baju.'
+      }
+    ];
+
+    // State Keranjang (tersimpan di localStorage)
+    let muzaliaCart = JSON.parse(localStorage.getItem('muzaliaCartItems')) || [];
+
+    function saveCart() {
+      localStorage.setItem('muzaliaCartItems', JSON.stringify(muzaliaCart));
+      renderCartUI();
+    }
+
+    function showCartToast(msg) {
+      const toast = document.getElementById('cartToast');
+      const toastMsg = document.getElementById('cartToastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function addToCart(itemObj) {
+      const existingIndex = muzaliaCart.findIndex(
+        i => i.title === itemObj.title && i.detail === itemObj.detail && i.unitPrice === itemObj.unitPrice
+      );
+
+      if (existingIndex > -1) {
+        muzaliaCart[existingIndex].qty += itemObj.qty;
+      } else {
+        muzaliaCart.push({
+          uid: Date.now() + Math.random(),
+          title: itemObj.title,
+          detail: itemObj.detail,
+          unitPrice: itemObj.unitPrice,
+          qty: itemObj.qty,
+          img: itemObj.img
+        });
+      }
+
+      saveCart();
+      showCartToast(`"${itemObj.title}" masuk ke keranjang!`);
+    }
+
+    function updateCartQty(uid, delta) {
+      const idx = muzaliaCart.findIndex(i => i.uid === uid);
+      if (idx === -1) return;
+      muzaliaCart[idx].qty += delta;
+      if (muzaliaCart[idx].qty <= 0) {
+        muzaliaCart.splice(idx, 1);
+      }
+      saveCart();
+    }
+
+    function removeCartItem(uid) {
+      muzaliaCart = muzaliaCart.filter(i => i.uid !== uid);
+      saveCart();
+    }
+
+    function renderCartUI() {
+      const badge = document.getElementById('cartBadgeCount');
+      const container = document.getElementById('cartItemsContainer');
+      const summaryBox = document.getElementById('cartSummaryBox');
+
+      const totalQty = muzaliaCart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalQty;
+
+      if (muzaliaCart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="w-16 h-16 rounded-full bg-white border border-[#E7DFD5] text-espresso-soft flex items-center justify-center text-2xl mx-auto mb-3">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <p class="font-serif text-2xl font-bold text-espresso">Keranjang Masih Kosong</p>
+            <p class="text-xs text-espresso-soft mt-1">Pilih layanan jahit dari katalog atau gunakan kalkulator estimasi untuk menambahkan pesanan.</p>
+          </div>
+        `;
+        summaryBox.innerHTML = `
+          <div class="flex justify-between font-bold text-sm text-espresso">
+            <span>Total Estimasi</span>
+            <span>Rp 0</span>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = muzaliaCart.map(item => `
+        <div class="bg-white p-4 rounded-2xl border border-[#E7DFD5] flex gap-3.5 items-start shadow-xs">
+          <img src="${item.img}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#E7DFD5]" onerror="this.src='https://placehold.co/200x200/F6E7E2/C26449?text=MC'">
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-2">
+              <h4 class="font-bold text-xs sm:text-sm text-espresso leading-snug">${item.title}</h4>
+              <button onclick="removeCartItem(${item.uid})" class="text-espresso-soft hover:text-terracotta text-xs" title="Hapus">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+            <p class="text-[11px] text-espresso-soft mt-0.5">${item.detail}</p>
+            <div class="flex items-center justify-between mt-3">
+              <span class="font-bold text-xs text-terracotta">Rp ${(item.unitPrice * item.qty).toLocaleString('id-ID')}</span>
+              <div class="inline-flex items-center bg-cream rounded-lg border border-[#DCD2C6]">
+                <button onclick="updateCartQty(${item.uid}, -1)" class="px-2.5 py-1 text-xs font-bold hover:text-terracotta">-</button>
+                <span class="px-2 text-xs font-bold">${item.qty}</span>
+                <button onclick="updateCartQty(${item.uid}, 1)" class="px-2.5 py-1 text-xs font-bold hover:text-terracotta">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = muzaliaCart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+      const discount = totalQty >= 4 ? Math.round(subtotal * 0.10) : 0;
+      const grandTotal = subtotal - discount;
+
+      summaryBox.innerHTML = `
+        <div class="flex justify-between text-espresso-soft">
+          <span>Subtotal (${totalQty} pcs)</span>
+          <span class="font-semibold text-espresso">Rp ${subtotal.toLocaleString('id-ID')}</span>
+        </div>
+        ${discount > 0 ? `
+          <div class="flex justify-between text-sage-dark font-semibold">
+            <span>🎉 Diskon Paket ≥4 Pcs (10%)</span>
+            <span>- Rp ${discount.toLocaleString('id-ID')}</span>
+          </div>
+        ` : `
+          <p class="text-[11px] text-espresso-soft italic">*Tambah ${4 - totalQty} pcs lagi untuk dapat diskon 10%</p>
+        `}
+        <div class="flex justify-between items-baseline pt-2 border-t border-[#E7DFD5]">
+          <span class="font-bold text-sm text-espresso">Total Perkiraan</span>
+          <span class="font-serif text-2xl font-bold text-terracotta">Rp ${grandTotal.toLocaleString('id-ID')}</span>
+        </div>
+      `;
+    }
+    renderCartUI();
+
+    function checkoutCartToWhatsApp() {
+      if (muzaliaCart.length === 0) {
+        showCartToast("Keranjang masih kosong, pilih layanan dulu ya!");
+        return;
+      }
+
+      const custName = document.getElementById('cartCustName').value.trim();
+      if (!custName) {
+        alert("Mohon isi Nama Pemesan terlebih dahulu sebelum checkout ke WhatsApp.");
+        document.getElementById('cartCustName').focus();
+        return;
+      }
+
+      const measureMethod = document.getElementById('cartMeasureMethod').value;
+      const dueDate = document.getElementById('cartDueDate').value || 'Belum ditentukan';
+      const extraNote = document.getElementById('cartExtraNote').value.trim() || '-';
+
+      const totalQty = muzaliaCart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = muzaliaCart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+      const discount = totalQty >= 4 ? Math.round(subtotal * 0.10) : 0;
+      const grandTotal = subtotal - discount;
+
+      const itemLines = muzaliaCart.map((item, index) =>
+        `${index + 1}. *${item.title}* (${item.qty} pcs)\n   • Spesifikasi: ${item.detail}\n   • Estimasi: Rp ${(item.unitPrice * item.qty).toLocaleString('id-ID')}`
+      ).join('\n');
+
+      const waMessage =
+`Halo *Muzalia Collection*! Saya ingin melakukan pemesanan jahit custom:
+
+*DATA PEMESAN*
+• Nama: ${custName}
+• Metode Ukur: ${measureMethod}
+• Target Dipakai: ${dueDate}
+• Catatan Tambahan: ${extraNote}
+
+*DAFTAR PESANAN (${totalQty} Pcs)*
+${itemLines}
+
+*RINGKASAN BIAYA*
+• Subtotal: Rp ${subtotal.toLocaleString('id-ID')}
+${discount > 0 ? `• Diskon Paket (10%): -Rp ${discount.toLocaleString('id-ID')}\n` : ''}• *Total Estimasi: Rp ${grandTotal.toLocaleString('id-ID')}*
+
+Mohon info ketersediaan slot jahit & konfirmasi langkah selanjutnya. Terima kasih!`;
+
+      const waUrl = `https://wa.me/6282112111579?text=${encodeURIComponent(waMessage)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // Render Kartu Katalog
+    function renderCatalog(filter = 'all') {
+      const grid = document.getElementById('catalogGrid');
+      const items = filter === 'all' ? catalogServices : catalogServices.filter(s => s.category === filter);
+
+      grid.innerHTML = items.map(s => `
+        <article class="editorial-card bg-white rounded-3xl overflow-hidden border border-[#E7DFD5] flex flex-col">
+          <div class="relative h-60 overflow-hidden">
+            <img src="${s.img}" alt="${s.title}" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/700x500/F6E7E2/C26449?text=${encodeURIComponent(s.title)}'">
+            <span class="absolute top-3.5 left-3.5 bg-espresso/85 backdrop-blur text-cream text-[11px] font-semibold px-3 py-1 rounded-full">${s.badge}</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-terracotta">${s.priceText}</span>
+                <span class="text-espresso-soft"><i class="fa-regular fa-clock mr-1"></i>${s.days}</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold mb-2">${s.title}</h3>
+              <p class="text-xs text-espresso-soft leading-relaxed mb-5">${s.caption}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="quickAddCatalogToCart('${s.id}')" class="py-3 px-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>+ Keranjang</span>
+              </button>
+              <button onclick="selectServiceForEstimator(${s.price}, '${s.title}', ${s.category === 'seragam' ? 4 : 1})" class="py-3 px-3 rounded-xl bg-cream hover:bg-espresso hover:text-white text-espresso font-semibold text-xs border border-[#E7DFD5] transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Kustomisasi</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderCatalog('all');
+
+    function quickAddCatalogToCart(serviceId) {
+      const s = catalogServices.find(item => item.id === serviceId);
+      if (!s) return;
+      addToCart({
+        title: s.title,
+        detail: 'Model Standar • Kain Sendiri',
+        unitPrice: s.price,
+        qty: s.category === 'seragam' ? 4 : 1,
+        img: s.img
+      });
+    }
+
+    function filterCatalog(cat, btn) {
+      document.querySelectorAll('.cat-filter-btn').forEach(b => {
+        b.classList.remove('bg-espresso', 'text-cream', 'shadow-md');
+        b.classList.add('bg-white', 'text-espresso', 'border', 'border-[#E7DFD5]');
+      });
+      btn.classList.add('bg-espresso', 'text-cream', 'shadow-md');
+      btn.classList.remove('bg-white', 'text-espresso', 'border', 'border-[#E7DFD5]');
+      renderCatalog(cat);
+    }
+
+    function selectServiceForEstimator(price, title, qty = 1) {
+      const sel = document.getElementById('estGarment');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (parseInt(sel.options[i].value) === price) {
+          sel.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('estQty').value = qty;
+      runEstimator();
+      document.getElementById('estimatorBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function runEstimator() {
+      const garmentSel = document.getElementById('estGarment');
+      const basePrice = parseInt(garmentSel.value);
+      const garmentLabel = garmentSel.options[garmentSel.selectedIndex].getAttribute('data-label');
+      const qty = Math.max(1, parseInt(document.getElementById('estQty').value) || 1);
+
+      const detailSel = document.getElementById('estDetail');
+      const detailPrice = parseInt(detailSel.value);
+      const baseDays = parseInt(detailSel.options[detailSel.selectedIndex].getAttribute('data-days'));
+
+      const fabricSel = document.getElementById('estFabric');
+      const fabricPrice = parseInt(fabricSel.value);
+
+      const isExpress = document.getElementById('estExpress').checked;
+      const expressPrice = isExpress ? 50000 : 0;
+
+      const subtotal = (basePrice + detailPrice + fabricPrice + expressPrice) * qty;
+      const discount = qty >= 4 ? Math.round(subtotal * 0.10) : 0;
+      const grandTotal = subtotal - discount;
+
+      const timeLabel = isExpress ? '3–4 Hari Kerja (Kilat)' : `${baseDays}–${baseDays + 3} Hari Kerja`;
+      document.getElementById('estTimeBadge').textContent = `⏱️ ${timeLabel}`;
+
+      let rows = `
+        <div class="flex justify-between">
+          <span class="text-cream/75">${garmentLabel} (${qty} pcs)</span>
+          <span class="font-semibold">Rp ${(basePrice * qty).toLocaleString('id-ID')}</span>
+        </div>
+      `;
+      if (detailPrice > 0) {
+        rows += `
+          <div class="flex justify-between">
+            <span class="text-cream/75">Furing / Payet Detail</span>
+            <span class="font-semibold">+ Rp ${(detailPrice * qty).toLocaleString('id-ID')}</span>
+          </div>
+        `;
+      }
+      if (fabricPrice > 0) {
+        rows += `
+          <div class="flex justify-between">
+            <span class="text-cream/75">Bahan Kain dari Muzalia</span>
+            <span class="font-semibold">+ Rp ${(fabricPrice * qty).toLocaleString('id-ID')}</span>
+          </div>
+        `;
+      }
+      if (isExpress) {
+        rows += `
+          <div class="flex justify-between text-dusty">
+            <span>Prioritas Express</span>
+            <span class="font-semibold">+ Rp ${(expressPrice * qty).toLocaleString('id-ID')}</span>
+          </div>
+        `;
+      }
+      if (discount > 0) {
+        rows += `
+          <div class="flex justify-between text-[#4ADE80] font-semibold">
+            <span>🎉 Diskon Paket Keluarga (10%)</span>
+            <span>- Rp ${discount.toLocaleString('id-ID')}</span>
+          </div>
+        `;
+      }
+
+      document.getElementById('estBreakdown').innerHTML = rows;
+      document.getElementById('estTotalText').textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+    }
+    runEstimator();
+
+    function addCustomEstimateToCart() {
+      const garmentSel = document.getElementById('estGarment');
+      const basePrice = parseInt(garmentSel.value);
+      const garmentLabel = garmentSel.options[garmentSel.selectedIndex].getAttribute('data-label');
+      const qty = Math.max(1, parseInt(document.getElementById('estQty').value) || 1);
+
+      const detailSel = document.getElementById('estDetail');
+      const detailPrice = parseInt(detailSel.value);
+      const detailText = detailSel.options[detailSel.selectedIndex].getAttribute('data-text');
+
+      const fabricSel = document.getElementById('estFabric');
+      const fabricPrice = parseInt(fabricSel.value);
+      const fabricText = fabricSel.options[fabricSel.selectedIndex].getAttribute('data-text');
+
+      const isExpress = document.getElementById('estExpress').checked;
+      const expressPrice = isExpress ? 50000 : 0;
+
+      const unitPrice = basePrice + detailPrice + fabricPrice + expressPrice;
+      const matchedService = catalogServices.find(s => s.title === garmentLabel) || catalogServices[0];
+
+      addToCart({
+        title: garmentLabel,
+        detail: `${detailText} • ${fabricText}${isExpress ? ' • Express' : ''}`,
+        unitPrice: unitPrice,
+        qty: qty,
+        img: matchedService.img
+      });
+
+      toggleCartDrawer(true);
+    }
+  </script>
+</body>
+</html>
