@@ -124,7 +124,7 @@
         </a>
 
         <!-- Desktop 7-Page Navigation -->
-        <nav class="hidden xl:flex items-center gap-6">
+        <nav class="hidden 2xl:flex items-center gap-4">
           <a href="index.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Beranda</a>
           <a href="katalog.html" class="nav-tab active text-[13px] font-semibold text-terracotta py-1 transition">Katalog & Harga</a>
           <a href="kain.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Panduan Kain</a>
@@ -132,6 +132,8 @@
           <a href="ukuran.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Panduan Ukuran</a>
           <a href="testimoni.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Testimoni</a>
           <a href="order.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Order & Lacak</a>
+          <a href="metode-pembayaran.html" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Metode Pembayaran</a>
+          <a href="tentang-kami.html#komplain-customer" class="nav-tab text-[13px] font-semibold text-espresso hover:text-terracotta py-1 transition">Layanan Pelanggan</a>
         </nav>
 
         <!-- Cart Button + Mobile Hamburger -->
@@ -142,7 +144,7 @@
             <span id="cartBadgeCount" class="bg-terracotta text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
           </button>
 
-          <button id="mobileDrawerBtn" aria-label="Buka Menu" class="xl:hidden p-2.5 rounded-xl bg-white border border-[#E7DFD5] text-espresso hover:text-terracotta transition">
+          <button id="mobileDrawerBtn" aria-label="Buka Menu" class="2xl:hidden p-2.5 rounded-xl bg-white border border-[#E7DFD5] text-espresso hover:text-terracotta transition">
             <i class="fa-solid fa-bars text-lg"></i>
           </button>
         </div>
@@ -150,7 +152,7 @@
     </div>
 
     <!-- Mobile / Tablet Navigation Drawer -->
-    <div id="mobileDrawer" class="hidden xl:hidden bg-white border-b border-[#E7DFD5] px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+    <div id="mobileDrawer" class="hidden 2xl:hidden bg-white border-b border-[#E7DFD5] px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
       <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">1. Beranda</a>
       <a href="katalog.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-terracotta-light text-terracotta">2. Katalog & Harga</a>
       <a href="kain.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">3. Panduan Kain</a>
@@ -158,6 +160,8 @@
       <a href="ukuran.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">5. Panduan Ukuran</a>
       <a href="testimoni.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">6. Testimoni Pelanggan</a>
       <a href="order.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">7. Order & Lacak Status</a>
+      <a href="metode-pembayaran.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">8. Metode Pembayaran</a>
+      <a href="tentang-kami.html#komplain-customer" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-cream">9. Layanan Pelanggan</a>
     </div>
   </header>
 
@@ -179,6 +183,7 @@
         <button onclick="filterCatalog('all', this)" class="cat-filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-cream shadow-md transition">Semua</button>
         <button onclick="filterCatalog('kebaya', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Kebaya & Pesta</button>
         <button onclick="filterCatalog('gamis', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Gamis & Dress</button>
+        <button onclick="filterCatalog('daily', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Daily</button>
         <button onclick="filterCatalog('batik', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Kemeja & Batik</button>
         <button onclick="filterCatalog('seragam', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Seragam Keluarga</button>
         <button onclick="filterCatalog('permak', this)" class="cat-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-[#E7DFD5] hover:border-terracotta transition">Permak</button>
@@ -204,7 +209,11 @@
                 <label class="block text-xs font-bold uppercase tracking-wider text-espresso-soft mb-1.5">Jenis Busana</label>
                 <select id="estGarment" onchange="runEstimator()" class="w-full p-3.5 rounded-xl bg-cream border border-[#DCD2C6] text-sm font-medium focus:outline-none focus:border-terracotta">
                   <option value="220000" data-label="Kebaya Wisuda & Akad">Kebaya Wisuda & Akad (Rp 220.000)</option>
+                  <option value="175000" data-label="Kebaya Wisuda">Kebaya Wisuda (Rp 175.000)</option>
+                  <option value="200000" data-label="Kebaya Kartini">Kebaya Kartini (Rp 200.000)</option>
                   <option value="160000" data-label="Gamis & Dress Pesta" selected>Gamis & Dress Pesta (Rp 160.000)</option>
+                  <option value="195000" data-label="Dress Armani">Dress Armani (Rp 195.000)</option>
+                  <option value="150000" data-label="Midi Dress">Midi Dress (Rp 150.000)</option>
                   <option value="125000" data-label="Kemeja Batik & Koko">Kemeja Batik & Koko (Rp 125.000)</option>
                   <option value="95000" data-label="Blouse, Tunik & Rok">Blouse, Tunik & Rok (Rp 95.000)</option>
                   <option value="150000" data-label="Seragam Keluarga / Bridesmaid">Seragam Keluarga / Bridesmaid (Rp 150.000)</option>
@@ -367,6 +376,8 @@
             <li><a href="ukuran.html" class="hover:text-dusty transition">Panduan Ukuran & Meter Kain</a></li>
             <li><a href="testimoni.html" class="hover:text-dusty transition">Testimoni Pelanggan</a></li>
             <li><a href="order.html" class="hover:text-dusty transition">Order & Lacak Nota</a></li>
+            <li><a href="metode-pembayaran.html" class="hover:text-dusty transition">Metode Pembayaran</a></li>
+            <li><a href="tentang-kami.html#komplain-customer" class="hover:text-dusty transition">Layanan Pelanggan</a></li>
           </ul>
         </div>
 
@@ -416,8 +427,32 @@
         priceText: 'Mulai Rp 220.000',
         days: '10–14 Hari Kerja',
         badge: 'Best Seller',
-        img: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=750&q=80',
+        img: 'gambar/kebaya.jpg',
         caption: 'Kebaya kutubaru, kebaya modern brokat, bustier terpisah maupun menyatu, hingga aplikasi payet mutiara jahit tangan.'
+      },
+      {
+        id: 'kebaya-wisuda',
+        category: 'kebaya',
+        categoryLabel: 'Kebaya & Pesta',
+        title: 'Kebaya Wisuda',
+        price: 175000,
+        priceText: 'Mulai Rp 175.000',
+        days: '10–14 Hari Kerja',
+        badge: 'Pilihan Wisuda',
+        img: 'gambar/wis udah.jpeg',
+        caption: 'Kebaya wisuda elegan dengan potongan sesuai bentuk tubuh, pilihan model modern atau klasik, serta detail jahitan yang rapi dan nyaman dikenakan.'
+      },
+      {
+        id: 'kebaya-kartini',
+        category: 'kebaya',
+        categoryLabel: 'Kebaya & Pesta',
+        title: 'Kebaya Kartini',
+        price: 200000,
+        priceText: 'Mulai Rp 200.000',
+        days: '7–10 Hari Kerja',
+        badge: 'Model Tradisional',
+        img: 'gambar/kartini.jpeg',
+        caption: 'Kebaya Kartini dengan atasan brokat elegan dan bawahan batik, dibuat sesuai ukuran tubuh dengan jahitan rapi dan nyaman digunakan.'
       },
       {
         id: 'gamis',
@@ -428,8 +463,32 @@
         priceText: 'Mulai Rp 160.000',
         days: '7–10 Hari Kerja',
         badge: 'Favorit Bridesmaid',
-        img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=750&q=80',
+        img: 'gambar/gamis.jpg',
         caption: 'Dress satin bridesmaid, gamis harian wudhu-friendly, hingga gaun pesta model drapery lengkap dengan furing lembut.'
+      },
+      {
+        id: 'dress-armani',
+        category: 'gamis',
+        categoryLabel: 'Gamis & Dress',
+        title: 'Dress Armani',
+        price: 195000,
+        priceText: 'Mulai Rp 195.000',
+        days: '7–10 Hari Kerja',
+        badge: 'Dress Pesta',
+        img: 'gambar/armany.jpeg',
+        caption: 'Dress satin dengan detail drapery anggun dan siluet yang menawan, dijahit sesuai ukuran untuk tampilan pesta yang elegan.'
+      },
+      {
+        id: 'midi-dress',
+        category: 'gamis',
+        categoryLabel: 'Gamis & Dress',
+        title: 'Midi Dress',
+        price: 150000,
+        priceText: 'Mulai Rp 150.000',
+        days: '7–10 Hari Kerja',
+        badge: 'Daily Elegance',
+        img: 'gambar/midi.jpeg',
+        caption: 'Midi dress kasual berlengan tiga perempat dengan detail kancing dan ikat pinggang, nyaman untuk tampilan sehari-hari yang rapi.'
       },
       {
         id: 'batik',
@@ -440,19 +499,19 @@
         priceText: 'Mulai Rp 125.000',
         days: '5–7 Hari Kerja',
         badge: 'Motif Sanggit',
-        img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=750&q=80',
+        img: 'gambar/kemeja batik.jpeg',
         caption: 'Kemeja batik pria dengan teknik sambung motif simetris di kancing depan, kerah kokoh, serta opsi lapis furing katun hero.'
       },
       {
         id: 'blouse',
-        category: 'gamis',
-        categoryLabel: 'Gamis & Dress',
+        category: 'daily',
+        categoryLabel: 'Daily',
         title: 'Blouse, Tunik & Rok',
         price: 95000,
         priceText: 'Mulai Rp 95.000',
         days: '4–6 Hari Kerja',
         badge: 'Daily Chic',
-        img: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=750&q=80',
+        img: 'gambar/rok, one set.jpg',
         caption: 'Atasan kantor, tunik kasual, rok lilit satin, rok span belah belakang, hingga celana kulot high-waist yang rapi.'
       },
       {
@@ -464,7 +523,7 @@
         priceText: 'Mulai Rp 150.000 / pcs',
         days: '10–14 Hari Kerja',
         badge: 'Diskon 10% (≥4 Pcs)',
-        img: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=750&q=80',
+        img: 'gambar/seragam keluarga, bridesmaid.jpg',
         caption: 'Paket sarimbit keluarga untuk momen pernikahan, lamaran, atau Lebaran. Bisa kombinasi model ayah, ibu, dan anak.'
       },
       {
@@ -476,7 +535,7 @@
         priceText: 'Mulai Rp 35.000',
         days: '2–4 Hari Kerja',
         badge: 'Layanan Cepat',
-        img: 'https://images.unsplash.com/photo-1520006403909-838d6b92c22e?auto=format&fit=crop&w=750&q=80',
+        img: 'gambar/permak.jpg',
         caption: 'Mengecilkan pinggang kebaya/gamis, memotong panjang celana dengan jahitan asli, ganti resleting Jepang, hingga remodel baju.'
       }
     ];
