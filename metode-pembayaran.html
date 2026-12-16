@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metode Pembayaran | Muzalia Collection</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#FAF7F2', dark: '#F1EBE1', card: '#FFFFFF' },
+            espresso: { DEFAULT: '#231F1E', soft: '#4A4341' },
+            terracotta: { DEFAULT: '#C26449', dark: '#A34F37', light: '#F6E7E2' },
+            dusty: { DEFAULT: '#D8A499', light: '#F9EFEA' },
+            sage: { DEFAULT: '#7E8F7B', dark: '#61715E', light: '#ECF1EB' }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta selection:text-white bg-cream text-espresso min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#E7DFD5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-terracotta/40 bg-white flex items-center justify-center font-serif text-lg font-bold text-terracotta shadow-sm group-hover:bg-terracotta group-hover:text-white transition">
+          MC
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-tight text-espresso block leading-none">
+            Muzalia <span class="italic font-normal text-terracotta">Collection</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.24em] text-espresso-soft font-semibold">Custom Atelier</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="tentang-kami.html#komplain-customer"
+          class="inline-flex items-center gap-2 bg-white hover:bg-terracotta-light text-terracotta text-xs font-semibold px-3 sm:px-4 py-2.5 rounded-full border border-[#E7DFD5] transition">
+          <i class="fa-solid fa-headset"></i>
+          <span class="hidden sm:inline">Layanan Pelanggan</span>
+        </a>
+        <a href="https://wa.me/6282112111579" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta text-cream text-xs font-semibold px-3 sm:px-5 py-2.5 rounded-full shadow-md transition">
+          <i class="fa-brands fa-whatsapp text-sm text-[#4ADE80]"></i>
+          <span>Konsultasi WA</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="bg-white rounded-[2.25rem] border border-[#E7DFD5] p-6 sm:p-10 lg:p-12 shadow-lg">
+      <div class="max-w-2xl mb-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-light text-terracotta text-[11px] font-bold uppercase tracking-[0.18em]">
+          <i class="fa-solid fa-wallet"></i> Pembayaran & Ketentuan DP
+        </span>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso mt-3 leading-tight">
+          Metode Pembayaran <span class="italic font-normal text-terracotta">Muzalia Collection</span>
+        </h1>
+        <p class="text-sm sm:text-base text-espresso-soft mt-3 leading-relaxed">
+          Pembayaran tersedia secara <strong>Cash</strong> maupun <strong>Transfer</strong>. Proses pembuatan busana baru akan dilakukan setelah pembayaran <strong>DP minimal 50%</strong> terkonfirmasi (<strong>kecuali layanan permak</strong>).
+        </p>
+      </div>
+
+      <!-- 1. PILIHAN CASH & TRANSFER -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <!-- CASH -->
+        <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-[#E7DFD5] flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-sage-light text-sage-dark flex items-center justify-center text-lg">
+                <i class="fa-solid fa-money-bill-wave"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-[#E7DFD5] text-espresso-soft">
+                Langsung di Tempat
+              </span>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-espresso">Pembayaran Cash</h2>
+            <p class="text-xs sm:text-sm text-espresso-soft leading-relaxed">
+              Cocok untuk pelanggan yang datang langsung ke workshop untuk konsultasi, ambil ukuran, antar/ambil busana, atau layanan permak.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#E7DFD5] text-xs text-espresso-soft">
+            <i class="fa-solid fa-receipt text-terracotta mr-1.5"></i>
+            Setiap pembayaran tunai akan dicatat pada nota pesanan pelanggan.
+          </div>
+        </div>
+
+        <!-- TRANSFER -->
+        <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-[#E7DFD5] flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-terracotta-light text-terracotta flex items-center justify-center text-lg">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-[#E7DFD5] text-terracotta">
+                Transfer Bank
+              </span>
+            </div>
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-espresso">Pembayaran Transfer</h2>
+              <p class="text-xs sm:text-sm text-espresso-soft mt-1 leading-relaxed">
+                Praktis untuk pemesanan jarak jauh maupun penguncian slot jahit. Kirimkan bukti transfer ke WhatsApp admin setelah melakukan pembayaran.
+              </p>
+            </div>
+
+            <!-- Ganti nama bank, nomor rekening, dan atas nama sesuai data resmi -->
+            <div class="bg-white rounded-2xl p-4 border border-[#E7DFD5] space-y-2.5 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-espresso-soft">Bank</span>
+                <span class="font-bold text-espresso">BCA (Sesuaikan Bank)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-espresso-soft">No. Rekening</span>
+                <div class="flex items-center gap-2">
+                  <span id="noRekening" class="font-mono font-bold text-espresso">1234567890</span>
+                  <button type="button" onclick="salinRekening()"
+                    class="px-2.5 py-1 rounded-lg bg-cream hover:bg-terracotta-light text-terracotta text-[11px] font-semibold transition cursor-pointer">
+                    <i class="fa-regular fa-copy mr-1"></i>Salin
+                  </button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-espresso-soft">Atas Nama</span>
+                <span class="font-semibold text-espresso">Muzalia Collection</span>
+              </div>
+            </div>
+            <p id="copyFeedback" class="text-[11px] font-semibold text-sage-dark hidden">
+              <i class="fa-solid fa-check mr-1"></i>Nomor rekening berhasil disalin.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-[#E7DFD5]">
+            <a id="waKonfirmasiLink"
+              href="https://wa.me/6282112111579?text=Halo%20Admin%20Muzalia%20Collection%2C%20saya%20ingin%20konfirmasi%20pembayaran%20pesanan."
+              target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-espresso hover:bg-terracotta text-cream text-xs font-semibold px-4 py-3 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-sm text-[#4ADE80]"></i>
+              <span>Konfirmasi Pembayaran ke WA Admin</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ATURAN DP 50% & PENGECUALIAN PERMAK -->
+      <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-[#E7DFD5] mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-[#E7DFD5]">
+          <h2 class="font-serif text-2xl font-bold text-espresso">Ketentuan DP 50% & Pengecualian Permak</h2>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta bg-terracotta-light px-3.5 py-1.5 rounded-full w-fit">
+            <i class="fa-solid fa-circle-check"></i> DP 50% Sebelum Proses Jahit
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 text-xs sm:text-sm text-espresso-soft">
+          <div class="bg-white rounded-2xl p-5 border border-[#E7DFD5] space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">01 • DP Minimal 50%</span>
+            <h3 class="font-serif text-xl font-bold text-espresso">Jahit Dimulai Setelah DP</h3>
+            <p class="leading-relaxed">
+              Pembuatan pola, pemotongan kain, dan proses jahit baru dijalankan setelah pembayaran <strong>DP minimal 50%</strong> diterima.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-[#E7DFD5] space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sage-dark">02 • Kecuali Permak</span>
+            <h3 class="font-serif text-xl font-bold text-espresso">Permak Tidak Wajib DP 50%</h3>
+            <p class="leading-relaxed">
+              Aturan DP 50% di muka <strong>dikecualikan untuk permak</strong>. Pelanggan bisa langsung menyerahkan busana untuk dipermak dan melunasi biaya sesuai kesepakatan.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-[#E7DFD5] space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-espresso-soft">03 • Pelunasan</span>
+            <h3 class="font-serif text-xl font-bold text-espresso">Sisa 50% Saat Busana Selesai</h3>
+            <p class="leading-relaxed">
+              Sisa pembayaran 50% diselesaikan sebelum atau saat busana selesai dijahit dan siap diambil/dikirimkan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. KALKULATOR ESTIMASI DP & KONFIRMASI WA -->
+      <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-[#E7DFD5]">
+        <h2 class="font-serif text-2xl font-bold text-espresso mb-1">Kalkulator Simulasi Pembayaran</h2>
+        <p class="text-xs sm:text-sm text-espresso-soft mb-6">
+          Hitung cepat perkiraan DP 50% dan sisa pelunasan, lalu kirim konfirmasi langsung ke WhatsApp admin.
+        </p>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-4">
+            <label for="jenisLayanan" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">
+              Jenis Layanan
+            </label>
+            <select id="jenisLayanan" onchange="hitungPembayaran()"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-[#DCD2C6] text-sm text-espresso focus:outline-none focus:border-terracotta">
+              <option value="jahit" selected>Pembuatan Busana Custom (Wajib DP 50%)</option>
+              <option value="permak">Layanan Permak (Dikecualikan dari DP 50%)</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-4">
+            <label for="totalBiaya" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">
+              Total Estimasi Biaya (Rp)
+            </label>
+            <input id="totalBiaya" type="number" min="0" step="5000" value="350000" oninput="hitungPembayaran()"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-[#DCD2C6] text-sm text-espresso focus:outline-none focus:border-terracotta">
+          </div>
+
+          <div class="lg:col-span-4">
+            <label for="metodeBayar" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">
+              Metode Pembayaran
+            </label>
+            <select id="metodeBayar" onchange="hitungPembayaran()"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-[#DCD2C6] text-sm text-espresso focus:outline-none focus:border-terracotta">
+              <option value="Transfer">Transfer</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="hasilSimulasi" class="mt-6 bg-white rounded-2xl p-5 border border-[#E7DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 text-xs sm:text-sm">
+            <p class="text-espresso-soft">Status Ketentuan: <strong id="statusDpText" class="text-terracotta">Wajib DP 50% sebelum proses jahit dimulai</strong></p>
+            <p class="text-espresso">Nominal Bayar Awal / DP: <strong id="nominalDpText" class="text-lg font-bold text-espresso">Rp 175.000</strong></p>
+            <p class="text-espresso-soft">Sisa Pelunasan: <strong id="sisaBayarText" class="text-espresso">Rp 175.000</strong></p>
+          </div>
+
+          <button type="button" onclick="kirimKonfirmasiWA()"
+            class="bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md transition inline-flex items-center justify-center gap-2 cursor-pointer shrink-0">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Konfirmasi ke WA Admin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-espresso text-cream py-8 mt-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/70">
+      <p>© 2026 Muzalia Collection. Seluruh hak cipta dilindungi.</p>
+      <p>Pembayaran: Cash & Transfer • DP 50% (Kecuali Permak)</p>
+    </div>
+  </footer>
+
+  <script>
+    const WA_ADMIN = '6282112111579';
+
+    function formatRupiah(angka) {
+      return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+    }
+
+    function salinRekening() {
+      const noRekEl = document.getElementById('noRekening');
+      const feedbackEl = document.getElementById('copyFeedback');
+      if (!noRekEl) return;
+
+      const teks = noRekEl.textContent.trim();
+      const tampilkanPesan = () => {
+        if (!feedbackEl) return;
+        feedbackEl.classList.remove('hidden');
+        setTimeout(() => feedbackEl.classList.add('hidden'), 2500);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(teks).then(tampilkanPesan).catch(() => salinFallback(teks, tampilkanPesan));
+      } else {
+        salinFallback(teks, tampilkanPesan);
+      }
+    }
+
+    function salinFallback(teks, callback) {
+      const tempInput = document.createElement('input');
+      tempInput.value = teks;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      callback();
+    }
+
+    function hitungPembayaran() {
+      const jenis = document.getElementById('jenisLayanan').value;
+      const total = Math.max(0, Number(document.getElementById('totalBiaya').value) || 0);
+      const statusEl = document.getElementById('statusDpText');
+      const dpEl = document.getElementById('nominalDpText');
+      const sisaEl = document.getElementById('sisaBayarText');
+
+      if (jenis === 'permak') {
+        statusEl.textContent = 'Layanan Permak — Dikecualikan dari wajib DP 50% di muka';
+        statusEl.className = 'text-sage-dark font-bold';
+        dpEl.textContent = 'Rp 0 (Tidak Wajib DP 50%)';
+        sisaEl.textContent = formatRupiah(total);
+      } else {
+        const dp = Math.round(total * 0.5);
+        const sisa = total - dp;
+        statusEl.textContent = 'Wajib DP 50% sebelum proses jahit dimulai';
+        statusEl.className = 'text-terracotta font-bold';
+        dpEl.textContent = formatRupiah(dp);
+        sisaEl.textContent = formatRupiah(sisa);
+      }
+    }
+
+    function kirimKonfirmasiWA() {
+      const jenisSelect = document.getElementById('jenisLayanan');
+      const jenisLabel = jenisSelect.options[jenisSelect.selectedIndex].text;
+      const total = Math.max(0, Number(document.getElementById('totalBiaya').value) || 0);
+      const metode = document.getElementById('metodeBayar').value;
+      const isPermak = jenisSelect.value === 'permak';
+      const dp = isPermak ? 0 : Math.round(total * 0.5);
+      const sisa = total - dp;
+
+      const pesan = [
+        'Halo Admin Muzalia Collection, saya ingin konfirmasi pembayaran pesanan:',
+        '',
+        `• Jenis Layanan: ${jenisLabel}`,
+        `• Metode Pembayaran: ${metode}`,
+        `• Total Estimasi Biaya: ${formatRupiah(total)}`,
+        isPermak
+          ? '• Ketentuan DP: Dikecualikan (Layanan Permak)'
+          : `• DP (50%): ${formatRupiah(dp)}`,
+        `• Sisa Pembayaran: ${formatRupiah(sisa)}`
+      ].join('\n');
+
+      const url = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    hitungPembayaran();
+  </script>
+</body>
+</html>
